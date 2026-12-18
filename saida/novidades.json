@@ -1,5 +1,24 @@
 {
- "gerado_em": "2026-12-18T05:01:54-04:00",
- "total": 0,
- "novidades": []
+ "gerado_em": "2026-12-18T05:59:15-04:00",
+ "total": 1,
+ "novidades": [
+  {
+   "casa": "Câmara dos Deputados",
+   "evento": "tramitou",
+   "id_externo": "2634440",
+   "sigla": "PL",
+   "numero": "3229",
+   "ano": "2026",
+   "identificacao": "PL 3229/2026",
+   "ementa": "Altera a Lei nº 8.935, de 18 de novembro de 1994, para dispor sobre critérios técnicos que envolvam a modificação de serviços e a competência territorial das serventias de notas e de registros públicos.",
+   "autor": "Pezenti",
+   "situacao": "Pronta para Pauta",
+   "orgao": "MESA",
+   "ultima_data": "2026-12-17 01:12",
+   "ultima_texto": "Apresentação do PRLP n. 6 PLEN (Parecer Preliminar de Plenário), pelo Deputado Rodrigo de Castro (UNIÃO/MG).",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2634440",
+   "em_tramitacao": 1,
+   "destaque": 0
+  }
+ ]
 }
