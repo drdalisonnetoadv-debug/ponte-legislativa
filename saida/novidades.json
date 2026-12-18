@@ -1,42 +1,24 @@
 {
- "gerado_em": "2026-12-18T12:52:21-04:00",
- "total": 2,
+ "gerado_em": "2026-12-18T13:47:33-04:00",
+ "total": 1,
  "novidades": [
   {
    "casa": "Câmara Municipal de Manaus",
    "evento": "nova",
-   "id_externo": "52429",
+   "id_externo": "52397",
    "sigla": "PL",
-   "numero": "224",
+   "numero": "192",
    "ano": "2026",
-   "identificacao": "Projeto de Lei nº 224 de 2026",
-   "ementa": "Dispõe sobre a instituição do Programa CED – Captura, Esterilização e Devolução de animais no Município de Manaus, e dá outras providências.",
-   "autor": "KENNEDY MARQUES PROTETOR",
+   "identificacao": "Projeto de Lei nº 192 de 2026",
+   "ementa": "Reeducação Alimentar Familiar com foco na prevenção da obesidade infantil e dá outras providências.",
+   "autor": "ALLAN CAMPELO",
    "situacao": "Para análise e emissão de parecer da Comissão",
    "orgao": "CCJR - 02ª Comissão de Constituição, Justiça e Redação",
    "ultima_data": "2026-12-18",
    "ultima_texto": "",
-   "url": "https://sapl.cmm.am.gov.br/materia/52429",
+   "url": "https://sapl.cmm.am.gov.br/materia/52397",
    "em_tramitacao": 1,
-   "destaque": 1
-  },
-  {
-   "casa": "Câmara Municipal de Manaus",
-   "evento": "tramitou",
-   "id_externo": "53270",
-   "sigla": "PL",
-   "numero": "955",
-   "ano": "2026",
-   "identificacao": "Projeto de Lei nº 955 de 2026",
-   "ementa": "ALTERA a Lei n. 3.226, de 14 de dezembro de 2023, que dispõe sobre a difusão do alfabeto manual em Libras em todas as entidades públicas do município de Manaus, para ampliar os locais alcançados e prever recursos digitais de aprendizagem, e dá outras providências.",
-   "autor": "IVO NETO",
-   "situacao": "Para deliberação em Plenário",
-   "orgao": "Divisão de Apoio ao Plenário - DIAP",
-   "ultima_data": "2026-12-17",
-   "ultima_texto": "Para deliberação em Plenário.",
-   "url": "https://sapl.cmm.am.gov.br/materia/53270",
-   "em_tramitacao": 1,
-   "destaque": 1
+   "destaque": 0
   }
  ]
 }
