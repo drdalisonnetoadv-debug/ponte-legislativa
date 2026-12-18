@@ -522,6 +522,7 @@ def painel_html(linhas, eventos, estados, nomes, marca) -> str:
     opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in nomes.items())
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Ponte Legislativa — matérias em tramitação</title>
+<meta name="claude:search" content="Painel de acompanhamento de matérias legislativas em tramitação na Câmara dos Deputados, Senado Federal, Câmara Municipal de Manaus e Assembleia Legislativa do Amazonas. Mostra cartões por casa, uma tabela pesquisável com ementa, autoria, situação e última tramitação, e uma lista dos eventos mais recentes. Também conhecido como monitor legislativo ou radar de proposições.">
 <style>
 :root{{--bg:#f6f7f9;--fg:#1d2433;--mut:#667085;--line:#e3e6ea;--acc:#0b6e4f;--err:#b42318;--hl:#fff6d6}}
 @media(prefers-color-scheme:dark){{:root{{--bg:#12151b;--fg:#e6e8ec;--mut:#98a2b3;--line:#2a2f3a;--acc:#4fc79a;--err:#f97066;--hl:#3a3418}}}}
