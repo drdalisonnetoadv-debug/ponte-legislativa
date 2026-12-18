@@ -30,6 +30,8 @@ python3 ponte.py --painel            # só regenera o painel a partir do banco
 
 **Opção 1: GitHub Actions (recomendada, gratuita e sem servidor).** Suba esta pasta para um repositório no GitHub. O workflow `.github/workflows/ponte.yml` roda de hora em hora, faz o commit do banco e do painel atualizados e pode ser acionado manualmente em *Actions → Ponte Legislativa → Run workflow*. Em repositório privado, o painel fica visível só para você. Para abrir o painel no navegador, ative o GitHub Pages apontando para a branch principal e acesse `/saida/painel.html`.
 
+**Servidor no Brasil (necessário para Câmara, Senado e ALEAM):** os sites dessas casas não respondem aos servidores do GitHub, que ficam no exterior. Siga o [GUIA-SERVIDOR.md](GUIA-SERVIDOR.md) para instalar um servidor em São Paulo; o GitHub continua agendando e guardando tudo.
+
 **Opção 2: servidor ou computador próprio (cron).**
 ```
 17 * * * * cd /caminho/ponte-legislativa && python3 ponte.py >> dados/ponte.log 2>&1
