@@ -1,0 +1,35 @@
+{
+  "janela_inicial_dias": 7,
+  "palavras_chave": ["Amazonas", "Manaus", "Zona Franca", "advocacia", "OAB"],
+  "fontes": {
+    "camara": {
+      "ativo": true,
+      "nome": "Câmara dos Deputados",
+      "base": "https://dadosabertos.camara.leg.br/api/v2",
+      "tipos": ["PL", "PLP", "PEC", "MPV", "PDL"],
+      "uf_autor": "",
+      "max_materias_por_execucao": 3000
+    },
+    "senado": {
+      "ativo": true,
+      "nome": "Senado Federal",
+      "base": "https://legis.senado.leg.br/dadosabertos",
+      "tipos": ["PL", "PLP", "PEC", "MPV", "PDL"],
+      "max_materias_por_execucao": 3000
+    },
+    "cmm": {
+      "ativo": true,
+      "nome": "Câmara Municipal de Manaus",
+      "tipo_api": "sapl",
+      "base": "https://sapl.cmm.am.gov.br",
+      "max_materias_por_execucao": 1500
+    },
+    "aleam": {
+      "ativo": true,
+      "nome": "Assembleia Legislativa do Amazonas",
+      "tipo_api": "sapl",
+      "base": "https://sapl.al.am.leg.br",
+      "max_materias_por_execucao": 1500
+    }
+  }
+}

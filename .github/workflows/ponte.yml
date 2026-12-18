@@ -1,0 +1,41 @@
+name: Ponte Legislativa
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # de hora em hora (UTC), no minuto 17
+  workflow_dispatch: {}     # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ponte-legislativa
+  cancel-in-progress: false
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Consultar Câmara, Senado, CMM e ALEAM
+        env:
+          PONTE_WEBHOOK: ${{ secrets.PONTE_WEBHOOK }}
+        run: python3 ponte.py
+
+      - name: Guardar banco e painel no repositório
+        run: |
+          git config user.name "ponte-legislativa"
+          git config user.email "ponte-legislativa@users.noreply.github.com"
+          git add dados saida
+          if git diff --cached --quiet; then
+            echo "Sem novidades."
+          else
+            git commit -m "Atualização $(TZ=America/Manaus date '+%d/%m/%Y %H:%M')"
+            git push
+          fi
