@@ -1,24 +1,5 @@
 {
- "gerado_em": "2026-12-18T22:04:38-04:00",
- "total": 1,
- "novidades": [
-  {
-   "casa": "Senado Federal",
-   "evento": "tramitou",
-   "id_externo": "9151619",
-   "sigla": "PL",
-   "numero": "3505",
-   "ano": "2025",
-   "identificacao": "PL 3505/2025",
-   "ementa": "Altera a Lei nº 10.048, de 8 de novembro de 2000, para determinar a identificação clara e explícita da extensão do atendimento prioritário aos acompanhantes ou atendentes pessoais nos informativos e sinalizações de atendimento prioritário.",
-   "autor": "Câmara dos Deputados",
-   "situacao": "MATÉRIA DESPACHADA",
-   "orgao": "CDH",
-   "ultima_data": "2026-12-17 19:56",
-   "ultima_texto": "A presente matéria vai à CDH.",
-   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176928",
-   "em_tramitacao": 1,
-   "destaque": 0
-  }
- ]
+ "gerado_em": "2026-12-18T22:56:05-04:00",
+ "total": 0,
+ "novidades": []
 }
