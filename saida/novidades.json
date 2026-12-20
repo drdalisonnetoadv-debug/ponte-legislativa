@@ -1,5 +1,42 @@
 {
- "gerado_em": "2026-12-19T19:42:32-04:00",
- "total": 0,
- "novidades": []
+ "gerado_em": "2026-12-19T21:14:49-04:00",
+ "total": 2,
+ "novidades": [
+  {
+   "casa": "Câmara dos Deputados",
+   "evento": "tramitou",
+   "id_externo": "2623940",
+   "sigla": "PL",
+   "numero": "2337",
+   "ano": "2026",
+   "identificacao": "PL 2337/2026",
+   "ementa": "Institui o Programa \"Recomeço com Fé\", que integra comunidades terapêuticas de base religiosa ao sistema de execução penal; estabelece a medida de acolhimento terapêutico-espiritual como alternativa à pena privativa de liberdade para crimes de menor potencial ofensivo relacionados ao uso de drogas; define critérios de credenciamento das entidades participantes; e dá outras providências.",
+   "autor": "Eros Biondini",
+   "situacao": "Aguardando Designação de Relator(a)",
+   "orgao": "CSAUDE",
+   "ultima_data": "2026-12-19 21:01",
+   "ultima_texto": "Recebimento pelo(a) CSAUDE.",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2623940",
+   "em_tramitacao": 1,
+   "destaque": 0
+  },
+  {
+   "casa": "Câmara dos Deputados",
+   "evento": "nova",
+   "id_externo": "2606907",
+   "sigla": "PL",
+   "numero": "940",
+   "ano": "2026",
+   "identificacao": "PL 940/2026",
+   "ementa": "Institui o Programa Nacional de Desenvolvimento da Cacauicultura e do Chocolate Artesanal – PRONACCART; estabelece benefícios tributários federais para a cadeia produtiva do cacau; simplifica o licenciamento sanitário e ambiental para agroindústrias de cacau; cria o Fundo Nacional de Fomento à Cacauicultura; altera as Leis nºs 8.218/1991, 10.925/2004 e 12.865/2013; e dá outras providências.",
+   "autor": "Félix Mendonça Júnior",
+   "situacao": "Pronta para Pauta",
+   "orgao": "CSAUDE",
+   "ultima_data": "2026-12-21 00:00",
+   "ultima_texto": "Prazo para Emendas ao Substitutivo (5 sessões a partir de 22/12/2026).",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2606907",
+   "em_tramitacao": 1,
+   "destaque": 0
+  }
+ ]
 }
