@@ -1,5 +1,60 @@
 {
- "gerado_em": "2026-12-21T07:03:24-04:00",
- "total": 0,
- "novidades": []
+ "gerado_em": "2026-12-21T07:58:03-04:00",
+ "total": 3,
+ "novidades": [
+  {
+   "casa": "Câmara dos Deputados",
+   "evento": "tramitou",
+   "id_externo": "2616611",
+   "sigla": "PL",
+   "numero": "1847",
+   "ano": "2026",
+   "identificacao": "PL 1847/2026",
+   "ementa": "Altera a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), para estabelecer a obrigatoriedade de monitoração eletrônica do agressor em caso de descumprimento de medidas protetivas de urgência, fixando distanciamento mínimo para alerta da ofendida.",
+   "autor": "Vicentinho Júnior",
+   "situacao": "Aguardando Designação de Relator(a)",
+   "orgao": "CMULHER",
+   "ultima_data": "2026-12-21 08:48",
+   "ultima_texto": "Recebimento pelo(a) CMULHER.",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2616611",
+   "em_tramitacao": 1,
+   "destaque": 0
+  },
+  {
+   "casa": "Câmara dos Deputados",
+   "evento": "tramitou",
+   "id_externo": "2602591",
+   "sigla": "PL",
+   "numero": "487",
+   "ano": "2026",
+   "identificacao": "PL 487/2026",
+   "ementa": "Aperfeiçoa o regime jurídico do descumprimento de medidas protetivas de urgência, estabelece resposta estatal prioritária e qualificada, institui diretrizes nacionais para Centros de Acolhimento 24 horas para mulheres vítimas de violência doméstica e familiar e dispõe sobre a responsabilização do Estado e de agentes públicos em caso de omissão grave.",
+   "autor": "Duda Ramos",
+   "situacao": "Aguardando Designação de Relator(a)",
+   "orgao": "CMULHER",
+   "ultima_data": "2026-12-21 08:48",
+   "ultima_texto": "Recebimento pelo(a) CMULHER.",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2602591",
+   "em_tramitacao": 1,
+   "destaque": 0
+  },
+  {
+   "casa": "Senado Federal",
+   "evento": "tramitou",
+   "id_externo": "9090304",
+   "sigla": "PL",
+   "numero": "4874",
+   "ano": "2026",
+   "identificacao": "PL 4874/2026",
+   "ementa": "Altera as Leis nºs 8.248, de 23 de outubro de 1991, e 8.387, de 30 de dezembro de 1991, para regular a destinação dos investimentos em atividades de pesquisa, desenvolvimento e inovação devidos como contrapartida dos incentivos da Zona Franca de Manaus e da Lei de Informática.",
+   "autor": "Senador Davi Alcolumbre (UNIÃO/AP)",
+   "situacao": "AGUARDANDO INTERPOSIÇÃO DE RECURSO",
+   "orgao": "PLEN",
+   "ultima_data": "2026-12-18 10:57",
+   "ultima_texto": "Anexado o texto final revisado.",
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175341",
+   "em_tramitacao": 1,
+   "destaque": 1
+  }
+ ]
 }
