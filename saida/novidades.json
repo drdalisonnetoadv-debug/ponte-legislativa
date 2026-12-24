@@ -1,5 +1,24 @@
 {
- "gerado_em": "2026-12-24T11:59:53-04:00",
- "total": 0,
- "novidades": []
+ "gerado_em": "2026-12-24T13:00:07-04:00",
+ "total": 1,
+ "novidades": [
+  {
+   "casa": "Câmara dos Deputados",
+   "evento": "tramitou",
+   "id_externo": "2611658",
+   "sigla": "PL",
+   "numero": "1381",
+   "ano": "2026",
+   "identificacao": "PL 1381/2026",
+   "ementa": "Institui o Dia Nacional do Ceará e do Cearense e da Cearense.",
+   "autor": "José Guimarães",
+   "situacao": "Aguardando Apreciação pelo Senado Federal",
+   "orgao": "MESA",
+   "ultima_data": "2026-12-24 00:00",
+   "ultima_texto": "Remessa do Ofício nº 356/2026/SGM-P, ao Senado Federal, comunicando inexatidão material no texto dos Autógrafos.",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2611658",
+   "em_tramitacao": 1,
+   "destaque": 0
+  }
+ ]
 }
