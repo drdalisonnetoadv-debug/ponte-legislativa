@@ -6,6 +6,7 @@ Consulta as APIs de dados abertos de:
   * Senado Federal              (legis.senado.leg.br/dadosabertos)
   * Câmara Municipal de Manaus  (SAPL)
   * Assembleia Legislativa do AM (SAPL)
+E a lista de edições do Diário Oficial do Município de Manaus (dom.manaus.am.gov.br).
 
 Guarda tudo em SQLite (dados/ponte.db), registra cada nova matéria e cada nova
 tramitação como "evento" e gera um painel HTML, um CSV e um JSON de novidades.
@@ -38,6 +39,7 @@ import re
 import ssl
 import http.client
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(RAIZ, "dados", "ponte.db")
@@ -110,15 +112,23 @@ def _completar_cadeia(host: str) -> bool:
 
 
 def http_json(url: str, params: dict | None = None, tentativas: int = 4):
+    return _http(url, lambda corpo: json.loads(corpo) if corpo.strip() else None,
+                 "application/json", params, tentativas)
+
+
+def http_html(url: str, tentativas: int = 2, timeout: int = 30) -> str:
+    return _http(url, str, "text/html", None, tentativas, timeout)
+
+
+def _http(url: str, converter, aceita: str, params: dict | None, tentativas: int, timeout: int = 60):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params, doseq=True)
     espera, host, aia = 2, urllib.parse.urlparse(url).hostname, False
     for n in range(tentativas):
-        req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA})
+        req = urllib.request.Request(url, headers={"Accept": aceita, "User-Agent": UA})
         try:
-            with urllib.request.urlopen(req, timeout=60, context=_contexto(host)) as r:
-                corpo = r.read().decode("utf-8", "replace")
-                return json.loads(corpo) if corpo.strip() else None
+            with urllib.request.urlopen(req, timeout=timeout, context=_contexto(host)) as r:
+                return converter(r.read().decode("utf-8", "replace"))
         except urllib.error.HTTPError as e:
             if e.code in (400, 404) or n == tentativas - 1:
                 raise
@@ -410,7 +420,97 @@ def _encadear(primeiros, resto):
     yield from resto
 
 
-ADAPTADORES = {"camara": fonte_camara, "senado": fonte_senado, "sapl": fonte_sapl}
+# --------------------------------------------------------------------------- Diário Oficial de Manaus
+
+class _ListaDom(HTMLParser):
+    """Lê a tabela de edições (1ª coluna: data; 2ª: título; link do PDF) e o link "próxima"."""
+
+    def __init__(self):
+        super().__init__()
+        self.linhas: list[dict] = []
+        self.proxima: str | None = None
+        self._linha: dict | None = None
+        self._pilha_next: list[str] = []  # elementos abertos a partir do que tem class="next"
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "tr":
+            self._linha = {"celulas": [], "href": None}
+        elif tag == "td" and self._linha is not None:
+            self._linha["celulas"].append("")
+        if self._pilha_next:
+            if tag == self._pilha_next[0]:
+                self._pilha_next.append(tag)
+        elif "next" in (a.get("class") or "").split():
+            self._pilha_next = [tag]
+        if tag == "a" and a.get("href"):
+            if self._linha is not None:
+                self._linha["href"] = self._linha["href"] or a["href"]
+            elif self._pilha_next:
+                self.proxima = self.proxima or a["href"]
+
+    def handle_data(self, data):
+        if self._linha and self._linha["celulas"]:
+            self._linha["celulas"][-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "tr" and self._linha is not None:
+            self.linhas.append(self._linha)
+            self._linha = None
+        if self._pilha_next and tag == self._pilha_next[0]:
+            self._pilha_next.pop()
+
+
+def _numero_dom(titulo: str, ano: int) -> str:
+    m = re.search(rf"Edi[çc][ãa]o\s+(?:n?[º°.]*\s*)?(\d+)|dom{ano}(\d{{4}})(?!\d)|dom\s*(\d{{4}})(?!\d)|^\s*(\d+)\s",
+                  titulo, re.I)
+    return next((g for g in m.groups() if g), "") if m else ""
+
+
+def fonte_dom(cfg: dict, desde: date, ate: date):
+    """Edições do Diário Oficial do Município. O site não tem API: lê a lista pública, da mais nova à mais antiga."""
+    # edições podem entrar no site dias depois da data que trazem: relê sempre os últimos dias
+    desde = min(desde, ate - timedelta(days=cfg.get("dias_releitura", 7)))
+    url, vistas = cfg["base"], set()
+    host = urllib.parse.urlparse(url).hostname
+    limite, lidas = cfg.get("max_materias_por_execucao", 300), 0
+    while url and url not in vistas:
+        vistas.add(url)
+        pagina = _ListaDom()
+        pagina.feed(http_html(url))
+        pagina.close()
+        reconhecidas = 0
+        for ln in pagina.linhas:
+            cel = [" ".join(c.split()) for c in ln["celulas"]]
+            m = re.search(r"(\d{2})/(\d{2})/(\d{4})", cel[0]) if cel else None
+            link = urllib.parse.urljoin(url, (ln["href"] or "").strip())
+            if not m or not ln["href"] or not link.startswith(("http://", "https://")):
+                continue
+            reconhecidas += 1
+            dia = date(int(m[3]), int(m[2]), int(m[1]))
+            if dia < desde:
+                return
+            titulo = cel[1] if len(cel) > 1 else ""
+            num = _numero_dom(titulo, dia.year)
+            extra = bool(re.search(r"eex|ext", titulo, re.I))
+            yield {
+                "id_externo": link, "sigla": "DOM", "numero": num, "ano": str(dia.year),
+                "identificacao": f"DOM {num or dia.strftime('%d/%m/%Y')}" + (" (extra)" if extra else ""),
+                "ementa": titulo or f"Edição de {dia:%d/%m/%Y}", "autor": "Prefeitura",
+                "situacao": "Publicado", "orgao": "Poder Executivo", "ultima_data": dia.isoformat(),
+                "ultima_texto": "", "url": link, "em_tramitacao": 0,
+            }
+            lidas += 1
+            if lidas >= limite:
+                return
+        if not reconhecidas:  # não confundir "página mudou" com "nada publicado"
+            raise RuntimeError(f"nenhuma edição reconhecida em {url}; o site pode ter mudado de formato")
+        url = urllib.parse.urljoin(url, pagina.proxima) if pagina.proxima else None
+        if url and urllib.parse.urlparse(url).hostname != host:
+            return
+
+
+ADAPTADORES = {"camara": fonte_camara, "senado": fonte_senado, "sapl": fonte_sapl, "dom": fonte_dom}
 
 
 # --------------------------------------------------------------------------- Rodada
@@ -503,7 +603,7 @@ def painel_html(linhas, eventos, estados, nomes, marca) -> str:
         ok = st and not st["ultimo_erro"]
         quando = (st["ultimo_ok"] or "nunca")[:16].replace("T", " ") if st else "nunca"
         cards.append(f'<div class="card {"ok" if ok else "err"}"><b>{e(nome)}</b><span class="n">{total}</span>'
-                     f'<small>matérias acompanhadas</small><small>última consulta ok: {e(quando)}</small>'
+                     f'<small>{"edições acompanhadas" if k == "dom" else "matérias acompanhadas"}</small><small>última consulta ok: {e(quando)}</small>'
                      + (f'<small class="erro">{e(st["ultimo_erro"])[:160]}</small>' if st and st["ultimo_erro"] else "")
                      + "</div>")
     tr = []
@@ -522,7 +622,7 @@ def painel_html(linhas, eventos, estados, nomes, marca) -> str:
     opts = "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in nomes.items())
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Ponte Legislativa — matérias em tramitação</title>
-<meta name="claude:search" content="Painel de acompanhamento de matérias legislativas em tramitação na Câmara dos Deputados, Senado Federal, Câmara Municipal de Manaus e Assembleia Legislativa do Amazonas. Mostra cartões por casa, uma tabela pesquisável com ementa, autoria, situação e última tramitação, e uma lista dos eventos mais recentes. Também conhecido como monitor legislativo ou radar de proposições.">
+<meta name="claude:search" content="Painel de acompanhamento de matérias legislativas em tramitação na Câmara dos Deputados, Senado Federal, Câmara Municipal de Manaus e Assembleia Legislativa do Amazonas, e das edições do Diário Oficial do Município de Manaus. Mostra cartões por casa, uma tabela pesquisável com ementa, autoria, situação e última tramitação, e uma lista dos eventos mais recentes. Também conhecido como monitor legislativo ou radar de proposições.">
 <style>
 :root{{--bg:#f6f7f9;--fg:#1d2433;--mut:#667085;--line:#e3e6ea;--acc:#0b6e4f;--err:#b42318;--hl:#fff6d6}}
 @media(prefers-color-scheme:dark){{:root{{--bg:#12151b;--fg:#e6e8ec;--mut:#98a2b3;--line:#2a2f3a;--acc:#4fc79a;--err:#f97066;--hl:#3a3418}}}}
@@ -539,7 +639,7 @@ a{{color:var(--acc)}}aside h2{{font-size:15px;margin:8px 0}}aside ul{{list-style
 .tag{{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--line)}}.tag.nova{{background:var(--acc);color:#fff}}
 </style></head><body>
 <header><h1>Ponte Legislativa — matérias em tramitação</h1>
-<p>Câmara dos Deputados · Senado Federal · Câmara Municipal de Manaus · Assembleia Legislativa do Amazonas — atualizado em {e(marca[:16].replace("T", " "))} (horário de Manaus). Linhas em destaque contêm palavras-chave monitoradas.</p></header>
+<p>Câmara dos Deputados · Senado Federal · Câmara Municipal de Manaus · Assembleia Legislativa do Amazonas · Diário Oficial de Manaus — atualizado em {e(marca[:16].replace("T", " "))} (horário de Manaus). Linhas em destaque contêm palavras-chave monitoradas.</p></header>
 <section class="cards">{"".join(cards)}</section>
 <div class="bar"><input id="q" placeholder="Buscar por número, ementa, autor, situação…"><select id="casa"><option value="">Todas as casas</option>{opts}</select>
 <label><input type="checkbox" id="so"> só destaques</label></div>
@@ -560,7 +660,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Monitor de matérias legislativas em tramitação")
     ap.add_argument("--config", default=os.path.join(RAIZ, "config.json"))
     ap.add_argument("--loop", type=int, metavar="MIN", help="repetir para sempre a cada MIN minutos")
-    ap.add_argument("--fontes", nargs="*", help="limitar a estas fontes (camara senado cmm aleam)")
+    ap.add_argument("--fontes", nargs="*", help="limitar a estas fontes (camara senado cmm aleam dom)")
     ap.add_argument("--painel", action="store_true", help="só regenerar painel/CSV a partir do banco")
     a = ap.parse_args()
     with open(a.config, encoding="utf-8") as f:

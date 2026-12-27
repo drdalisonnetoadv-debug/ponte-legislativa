@@ -56,11 +56,12 @@ cd "$DIR"
 sudo ./svc.sh install "$USUARIO"
 sudo ./svc.sh start
 
-echo "==> Teste rápido de acesso às quatro casas"
+echo "==> Teste rápido de acesso às quatro casas e ao Diário Oficial de Manaus"
 for u in https://dadosabertos.camara.leg.br/api/v2/referencias/proposicoes/siglaTipo \
          https://legis.senado.leg.br/dadosabertos/processo/siglas \
          https://sapl.al.am.leg.br/api/ \
-         https://sapl.cmm.am.gov.br/api/; do
+         https://sapl.cmm.am.gov.br/api/ \
+         http://dom.manaus.am.gov.br/diario-oficial-de-manaus; do
   c=$(curl -s -o /dev/null -m 30 -w "%{http_code}" "$u" || true)
   echo "   $c  $u"
 done

@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Consultar Câmara, Senado, CMM e ALEAM
+      - name: Consultar Câmara, Senado, CMM, ALEAM e DOM
         env:
           PONTE_WEBHOOK: ${{ secrets.PONTE_WEBHOOK }}
         run: python3 ponte.py

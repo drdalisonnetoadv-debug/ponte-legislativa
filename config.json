@@ -30,6 +30,13 @@
       "tipo_api": "sapl",
       "base": "https://sapl.al.am.leg.br",
       "max_materias_por_execucao": 1500
+    },
+    "dom": {
+      "ativo": true,
+      "nome": "Diário Oficial de Manaus",
+      "base": "http://dom.manaus.am.gov.br/diario-oficial-de-manaus",
+      "dias_releitura": 7,
+      "max_materias_por_execucao": 300
     }
   }
 }
