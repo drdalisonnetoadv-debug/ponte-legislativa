@@ -1,5 +1,24 @@
 {
- "gerado_em": "2026-12-30T15:59:34-04:00",
- "total": 0,
- "novidades": []
+ "gerado_em": "2026-12-30T16:56:04-04:00",
+ "total": 1,
+ "novidades": [
+  {
+   "casa": "Senado Federal",
+   "evento": "tramitou",
+   "id_externo": "8383508",
+   "sigla": "PL",
+   "numero": "1079",
+   "ano": "2023",
+   "identificacao": "PL 1079/2023",
+   "ementa": "Dispõe sobre o exercício da atividade de Psicopedagogia.",
+   "autor": "Senador Veneziano Vital do Rêgo (MDB/PB)",
+   "situacao": "AGUARDANDO DESIGNAÇÃO DO RELATOR",
+   "orgao": "CAS",
+   "ultima_data": "2026-12-22 23:59",
+   "ultima_texto": "A proposição continua a tramitar, nos termos do art. 332 do Regimento Interno.",
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/156159",
+   "em_tramitacao": 1,
+   "destaque": 0
+  }
+ ]
 }
